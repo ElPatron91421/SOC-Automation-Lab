@@ -12,7 +12,8 @@ Windows 11 + Sysmon → Wazuh → Shuffle → TheHive (analyst review).
 - [x] Install Sysmon and apply `sysmonconfig-export.xml`
 - [x] Confirm that `sysmon64` is running with automatic startup
 - [ ] Verify recent events in the local Sysmon Operational log
-- [ ] Configure Ubuntu and Wazuh
+- [x] Install Wazuh 5.0.0 on Ubuntu and initialize the dashboard
+- [ ] Verify dashboard login
 - [ ] Confirm that a Windows event reaches Wazuh
 - [ ] Configure Shuffle and case management
 - [ ] Validate with benign simulated events
