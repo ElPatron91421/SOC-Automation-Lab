@@ -10,7 +10,8 @@ Windows 11 + Sysmon → Wazuh → Shuffle → TheHive (analyst review).
 ## Progress
 - [x] Set up VirtualBox and Windows 11 VM (reported by author)
 - [ ] Configure Ubuntu and Wazuh
-- [ ] Configure Sysmon and endpoint monitoring
+- [x] Install and configure Sysmon (reported complete by author, 2026-12-30)
+- [ ] Verify and document Sysmon event collection and Wazuh integration
 - [ ] Configure Shuffle and case management
 - [ ] Validate with benign simulated events
 - [ ] Document results
