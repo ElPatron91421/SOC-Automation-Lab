@@ -8,13 +8,19 @@ A personal cybersecurity home lab focused on security monitoring, alert triage, 
 Windows 11 + Sysmon → Wazuh → Shuffle → TheHive (analyst review).
 
 ## Progress
-- [x] Set up VirtualBox and Windows 11 VM (reported by author)
+- [x] Set up a Windows 11 VM in VirtualBox
+- [x] Install Sysmon and apply `sysmonconfig-export.xml`
+- [x] Confirm that `sysmon64` is running with automatic startup
+- [ ] Verify recent events in the local Sysmon Operational log
 - [ ] Configure Ubuntu and Wazuh
-- [x] Install and configure Sysmon (reported complete by author, 2026-12-30)
-- [ ] Verify and document Sysmon event collection and Wazuh integration
+- [ ] Confirm that a Windows event reaches Wazuh
 - [ ] Configure Shuffle and case management
 - [ ] Validate with benign simulated events
 - [ ] Document results
+
+## Windows endpoint verification
+
+On December 30, 2026, the PowerShell installation output showed that Sysmon applied the configuration and started the driver and service successfully. Windows Services showed **Running** and **Automatic** for `sysmon64`.
 
 ## Documentation
 - [Architecture](diagrams/architecture.md)
