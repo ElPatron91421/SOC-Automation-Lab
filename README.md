@@ -18,7 +18,8 @@ Windows 11 + Sysmon → Wazuh → Shuffle → TheHive (analyst review).
 - [ ] Confirm that a Windows event reaches Wazuh
 - [x] Verify Amazon Corretto 17 on the server reserved for TheHive with `java -version`
 - [x] Verify Elasticsearch 9.5.9 installation and place the package on hold for manual update review
-- [ ] Configure Elasticsearch and verify local service health
+- [x] Confirm Elasticsearch is running and enabled at boot with `systemctl status elasticsearch`
+- [ ] Verify Elasticsearch cluster health over local HTTPS
 - [x] Confirm Cassandra reports `active` in systemd
 - [x] Verify TheHive package version `6.0.0-3` with `dpkg`
 - [ ] Start TheHive and verify access to its web interface
