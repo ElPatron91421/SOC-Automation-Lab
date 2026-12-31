@@ -19,6 +19,7 @@ Windows 11 + Sysmon → Wazuh → Shuffle → TheHive (analyst review).
 - [x] Verify Amazon Corretto 17 on the server reserved for TheHive with `java -version`
 - [x] Verify Elasticsearch 9.5.9 installation and place the package on hold for manual update review
 - [x] Confirm Elasticsearch is running and enabled at boot with `systemctl status elasticsearch`
+- [x] Verify authenticated HTTPS access to Elasticsearch 9.5.9 on localhost using the Elasticsearch CA certificate
 - [ ] Verify Elasticsearch cluster health over local HTTPS
 - [x] Verify Cassandra 4.1.12 on Java 11 reports `UN` (Up/Normal) in `nodetool status` during the initial local test
 - [x] Confirm the CQL listener on port `9042` matches the server address configured in TheHive
