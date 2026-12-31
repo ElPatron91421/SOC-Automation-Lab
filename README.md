@@ -22,7 +22,8 @@ Windows 11 + Sysmon → Wazuh → Shuffle → TheHive (analyst review).
 - [ ] Verify Elasticsearch cluster health over local HTTPS
 - [x] Confirm Cassandra reports `active` in systemd
 - [x] Verify TheHive package version `6.0.0-3` with `dpkg`
-- [ ] Start TheHive and verify access to its web interface
+- [x] Start TheHive and confirm systemd reports `active (running)` and `enabled`
+- [ ] Verify TheHive web access and connections to Cassandra and Elasticsearch
 - [ ] Configure Shuffle and case management
 - [ ] Validate with benign simulated events
 - [ ] Document results
