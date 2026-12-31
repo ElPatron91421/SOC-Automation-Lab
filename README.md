@@ -4,13 +4,14 @@
 
 ![SIEM](https://img.shields.io/badge/SIEM-Wazuh-005571)
 ![SOAR](https://img.shields.io/badge/SOAR-Shuffle-orange)
+![Case management](https://img.shields.io/badge/Case%20Management-TheHive-yellow)
 ![Endpoint](https://img.shields.io/badge/Endpoint-Windows%2011-0078D4)
 
 ## Project overview
 
 A hands-on security operations center (SOC) home lab demonstrating endpoint monitoring, detection engineering, security event analysis, and SOAR workflow testing in an authorized virtual environment.
 
-The project connects Windows endpoint telemetry to Wazuh and demonstrates test alert delivery to Shuffle.
+The project connects Windows endpoint telemetry to Wazuh and demonstrates test alert delivery to Shuffle and successful alert creation in TheHive.
 
 ## Architecture
 
@@ -18,6 +19,7 @@ The project connects Windows endpoint telemetry to Wazuh and demonstrates test a
 flowchart LR
     A[Windows 11 + Sysmon] --> B[Wazuh SIEM]
     B -->|Manual webhook test| C[Shuffle SOAR]
+    C -->|Test alert creation| D[TheHive]
 ```
 
 ## Technologies
@@ -29,7 +31,7 @@ flowchart LR
 | Wazuh 5.0.0 RC3 on Ubuntu | Security monitoring, log normalization, custom detection rules, and alert querying |
 | Wazuh Indexer | Event search and alert monitor configuration |
 | Shuffle | SOAR webhook reception and JSON processing |
-| TheHive 6.0 | Case management (integration pending) |
+| TheHive 6.0 | Security alert management and investigation |
 | Elasticsearch and Cassandra | TheHive backend infrastructure |
 
 ## Technical results
@@ -42,6 +44,7 @@ flowchart LR
 | Log normalization | 49 fields parsed from a Sysmon XML event |
 | Event analysis | Historical query returned matching events |
 | SOAR integration | Manual webhook delivery and JSON processing verified |
+| TheHive integration | Successful alert creation from Shuffle (confirmed by project author) |
 
 ## Detection engineering
 
@@ -62,7 +65,7 @@ The rule was validated by replaying a previously captured event through the Wazu
 
 I configured an indexer alerting monitor and a custom webhook notification channel. A manual notification test successfully reached Shuffle, where the workflow displayed a completed execution and processed the received JSON data.
 
-The verified notification contained six fields: source, alert, severity, monitor, timestamp, and process. The workflow currently demonstrates alert transport and data handling. Live scheduled forwarding and downstream case creation have not been validated.
+The verified notification contained six fields: source, alert, severity, monitor, timestamp, and process. I also successfully sent a test alert from Shuffle to TheHive and confirmed that it appeared in TheHive. This demonstrates downstream alert creation for analyst review. Automatic live scheduled forwarding remains unverified.
 
 ## Skills demonstrated
 
@@ -70,6 +73,7 @@ The verified notification contained six fields: source, alert, severity, monitor
 - SIEM log ingestion, normalization, detection rules, and query validation
 - MITRE ATT&CK mapping and alert triage fundamentals
 - SOAR workflows, webhooks, and JSON payload handling
+- TheHive alert management and incident investigation fundamentals
 - Linux service administration and troubleshooting
 - Technical documentation, staged testing, and credential hygiene
 
@@ -81,7 +85,7 @@ The verified notification contained six fields: source, alert, severity, monitor
 
 ## Future enhancements
 
-Automatic live alert forwarding, TheHive case creation, email notifications, and full end-to-end validation remain unverified.
+Automatic live alert forwarding, email notifications, and full live end-to-end validation remain unverified. TheHive alert creation has been completed; conversion into a case and sustained backend health have not been separately confirmed.
 
 ## Documentation
 
