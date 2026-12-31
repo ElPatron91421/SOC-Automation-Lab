@@ -45,6 +45,7 @@ No completed integrations or test results are claimed yet. Never commit credenti
 - [ ] Save sanitized project evidence and any needed data before removing resources. Keep credentials and raw backups out of Git.
 - [ ] Disable lab workflows and revoke lab tokens, API keys and temporary accounts. Never reuse exposed credentials.
 - [ ] Review the Wazuh server's UFW rules and Vultr firewall rules. Remove the temporary broad port 443 rule and any other lab-only exceptions. Preserve SSH access while verifying changes.
+- [ ] On the TheHive server, verify that the temporary `ufw allow 9000` rule is removed for IPv4 and IPv6. Check Vultr firewall rules separately and preserve SSH access.
 - [ ] If keeping servers, compare Cassandra and Elasticsearch settings against saved originals, review the Elasticsearch package hold and verify services. Do not guess original values or delete database files.
 - [ ] Check the Windows VM separately from the physical PC. Restore only documented lab changes. Confirm backups before reverting snapshots or removing lab VMs.
 - [ ] After owner confirmation, retire the two lab-only Vultr instances if no longer needed. Check remaining snapshots, volumes, reserved addresses and billing. [Vultr billing guidance](https://docs.vultr.com/support/platform/billing/are-stopped-instances-still-billed-on-vultr)
