@@ -17,6 +17,8 @@ Windows 11 + Sysmon → Wazuh → Shuffle → TheHive (analyst review).
 - [ ] Enroll the Windows 11 VM and verify its agent is active
 - [ ] Confirm that a Windows event reaches Wazuh
 - [x] Verify Amazon Corretto 17 on the server reserved for TheHive with `java -version`
+- [x] Verify Elasticsearch 9.5.9 installation and place the package on hold for manual update review
+- [ ] Configure Elasticsearch and verify local service health
 - [ ] Install TheHive and verify access to its web interface
 - [ ] Configure Shuffle and case management
 - [ ] Validate with benign simulated events
