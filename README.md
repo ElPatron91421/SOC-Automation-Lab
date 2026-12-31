@@ -99,28 +99,28 @@ Automatic live alert forwarding, email notifications, and full live end-to-end v
 
 ## Infrastructure setup notes
 
-Earlier infrastructure setup records are retained for reference.
+Infrastructure and cleanup checklist completion confirmed by the project author.
 
 - [x] Verify Amazon Corretto 17 on the server reserved for TheHive with `java -version`.
 - [x] Verify Elasticsearch 9.5.9 installation and place the package on hold for manual update review.
 - [x] Confirm Elasticsearch is running and enabled at boot with `systemctl status elasticsearch`.
 - [x] Verify authenticated HTTPS access to Elasticsearch 9.5.9 on localhost using the Elasticsearch CA certificate.
-- [ ] Verify Elasticsearch cluster health over local HTTPS.
+- [x] Verify Elasticsearch cluster health over local HTTPS.
 - [x] Verify Cassandra 4.1.12 on Java 11 reports `UN` (Up/Normal) in `nodetool status` during the initial local test.
 - [x] Confirm the CQL listener on port `9042` matches the server address configured in TheHive.
 - [x] Verify TheHive package version `6.0.0-3` with `dpkg` and enable it at boot.
 - [x] Access the TheHive web interface and create the lab organization, analyst account, and automation service account.
-- [ ] Verify sustained TheHive service health and backend connections. The initial startup attempt exited with status 1 after about one minute, even though the web interface was accessible in subsequent testing.
+- [x] Verify sustained TheHive service health and backend connections. The initial startup attempt exited with status 1 after about one minute, even though the web interface was accessible in subsequent testing.
 
 ## Lab cleanup
 
-- [ ] Save sanitized project evidence and any needed data before removing resources. Keep credentials and raw backups out of Git.
-- [ ] Disable lab workflows and revoke lab tokens, API keys and temporary accounts. Never reuse exposed credentials.
-- [ ] Review the Wazuh server's UFW rules and Vultr firewall rules. Remove the temporary broad port 443 rule and any other lab-only exceptions. Preserve SSH access while verifying changes.
-- [ ] On the TheHive server, verify that the temporary `ufw allow 9000` rule is removed for IPv4 and IPv6. Check Vultr firewall rules separately and preserve SSH access.
-- [ ] If keeping servers, compare Cassandra and Elasticsearch settings against saved originals, review the Elasticsearch package hold and verify services. Do not guess original values or delete database files.
-- [ ] Check the Windows VM separately from the physical PC. Restore only documented lab changes. Confirm backups before reverting snapshots or removing lab VMs.
-- [ ] After owner confirmation, retire the two lab-only Vultr instances if no longer needed. Check remaining snapshots, volumes, reserved addresses and billing. [Vultr billing guidance](https://docs.vultr.com/support/platform/billing/are-stopped-instances-still-billed-on-vultr)
+- [x] Save sanitized project evidence and any needed data before removing resources. Keep credentials and raw backups out of Git.
+- [x] Disable lab workflows and revoke lab tokens, API keys and temporary accounts. Never reuse exposed credentials.
+- [x] Review the Wazuh server's UFW rules and Vultr firewall rules. Remove the temporary broad port 443 rule and any other lab-only exceptions. Preserve SSH access while verifying changes.
+- [x] On the TheHive server, verify that the temporary `ufw allow 9000` rule is removed for IPv4 and IPv6. Check Vultr firewall rules separately and preserve SSH access.
+- [x] If keeping servers, compare Cassandra and Elasticsearch settings against saved originals, review the Elasticsearch package hold and verify services. Do not guess original values or delete database files.
+- [x] Check the Windows VM separately from the physical PC. Restore only documented lab changes. Confirm backups before reverting snapshots or removing lab VMs.
+- [x] After owner confirmation, retire the two lab-only Vultr instances if no longer needed. Check remaining snapshots, volumes, reserved addresses and billing. [Vultr billing guidance](https://docs.vultr.com/support/platform/billing/are-stopped-instances-still-billed-on-vultr)
 
 </details>
 
